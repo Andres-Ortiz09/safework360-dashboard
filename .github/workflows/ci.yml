@@ -1,0 +1,61 @@
+name: CI SafeWork360
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pruebas-y-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependencias
+        run: |
+          pip install -r requirements.txt
+          pip install pytest
+
+      - name: Validar Excel
+        run: python validar_excel.py
+
+      - name: Ejecutar pruebas
+        run: pytest -v
+
+      - name: Construir imagen Docker
+        run: docker build -t safework360-dashboard .name: CI SafeWork360
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pruebas-y-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependencias
+        run: |
+          pip install -r requirements.txt
+          pip install pytest
+
+      - name: Validar Excel
+        run: python validar_excel.py
+
+      - name: Ejecutar pruebas
+        run: pytest -v
+
+      - name: Construir imagen Docker
+        run: docker build -t safework360-dashboard .
